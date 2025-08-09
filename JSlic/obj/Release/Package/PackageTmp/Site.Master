@@ -1,0 +1,468 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="JSlic.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Life Technology Learning Innovations Center</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <webopt:BundleReference runat="server" Path="~/Content/css" />
+    <link href="Lifecodeacademyinnovations.gif" rel="shortcut icon" type="image/x-icon" />
+
+    <style>
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+        }
+
+        a,
+        a:hover,
+        a:focus,
+        a:active {
+            text-decoration: none;
+            outline: none;
+        }
+
+            a,
+            a:active,
+            a:focus {
+                color: #333;
+                text-decoration: none;
+                transition-timing-function: ease-in-out;
+                -ms-transition-timing-function: ease-in-out;
+                -moz-transition-timing-function: ease-in-out;
+                -webkit-transition-timing-function: ease-in-out;
+                -o-transition-timing-function: ease-in-out;
+                transition-duration: .2s;
+                -ms-transition-duration: .2s;
+                -moz-transition-duration: .2s;
+                -webkit-transition-duration: .2s;
+                -o-transition-duration: .2s;
+            }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        section {
+            padding: 60px 0;
+            /* min-height: 100vh;*/
+        }
+
+        .btn {
+            padding: 14px 25px;
+            text-transform: uppercase;
+            -webkit-transition: all 0.8s;
+            -moz-transition: all 0.8s;
+            -o-transition: all 0.8s;
+            transition: all 0.8s;
+        }
+
+        .red-btn {
+            background: #ed1b24;
+            border: 2px solid #ed1b24;
+            color: #fff;
+        }
+
+            .red-btn:hover {
+                background: #1c376c;
+                color: #fff;
+                border-color: #ffffff;
+            }
+
+        /*---------footer---------*/
+        footer {
+            background-color: #222023;
+            background-image: -webkit-linear-gradient( top, #222023, #1e2c47 );
+            background-image: -moz-linear-gradient( top, #222023, #1e2c47 );
+            background-image: -o-linear-gradient( top, #222023, #1e2c47 );
+            background-image: linear-gradient( to bottom, #222023, #1e2c47 );
+            color: #fff;
+            padding: 20px 0;
+            font-size: 17px;
+        }
+
+            footer h3 {
+                font-size: 24px;
+                font-weight: 600;
+                letter-spacing: 1px;
+            }
+
+            footer h4 {
+                font-size: 20px;
+                font-weight: 600;
+                letter-spacing: 1px;
+                display: inline-block;
+                margin-bottom: 2px;
+            }
+
+        .about-footer li i {
+            position: absolute;
+            left: 0;
+        }
+
+        .about-footer li {
+            padding-left: 40px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .about-footer ul {
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #fff;
+        }
+
+            footer a:hover {
+                color: #ed1b24;
+            }
+
+        .footer-title {
+            border-bottom: 2px solid #a61f2d;
+            padding-bottom: 25px;
+            margin-bottom: 35px;
+        }
+
+        ul.footer-social {
+            float: right;
+        }
+
+            ul.footer-social li {
+                display: inline;
+                margin-right: 16px;
+            }
+
+            ul.footer-social i {
+                width: 30px;
+                height: 30px;
+                background: #fff;
+                color: #222025;
+                text-align: center;
+                line-height: 30px;
+                border-radius: 30px;
+                font-size: 16px;
+                -webkit-transition: all 0.5s;
+                -moz-transition: all 0.5s;
+                -o-transition: all 0.5s;
+                transition: all 0.5s;
+                font-weight: 800;
+            }
+
+            ul.footer-social li:last-child {
+                margin-right: 0px;
+            }
+
+            ul.footer-social i:hover {
+                background: #ed1b24;
+                color: #fff;
+            }
+
+        .page-more-info li {
+            margin-bottom: 31px;
+        }
+
+        footer .table td:first-child {
+            font-weight: 600;
+            padding-left: 33px;
+            color: white;
+        }
+
+        footer .table td:last-child {
+            text-align: right;
+        }
+
+        footer .table td {
+            padding: 0px;
+            border: 0;
+            color: white;
+        }
+
+        footer .table tr {
+        }
+
+        footer .table td i {
+            position: absolute;
+            left: 0px;
+            font-size: 21px;
+            top: 6px;
+            color: white;
+        }
+
+        .table {
+        }
+
+        footer .table td {
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .footer-logo td {
+            padding-right: 4px !important;
+        }
+
+            .footer-logo td:last-child {
+                padding-right: 0px !important;
+            }
+
+        footer hr {
+            border-color: #9294a0;
+        }
+
+        .footer-bottom p {
+            text-align: right;
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+        }
+
+        .navbar.transparent {
+            position: absolute;
+            width: 100%;
+            z-index: 999;
+            color: black;
+            transition: width 0.5s ease, background 0.5s ease;
+        }
+        /* SCROLLED STATE: Full width, background applied with shadow and blur */
+        .navbar.custom-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: black;
+            transition: width 0.5s ease, background 0.5s ease;
+        }
+
+        .ul-custom {
+            background: rgb(255, 255, 255);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 15px;
+        }
+
+        .navbar-nav {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+        <!-- NAVBAR -->
+        <nav id="mainNav" class="navbar navbar-expand-sm transparent">
+            <div class="container" style="margin-right: 0;">
+                <a class="navbar-brand" runat="server" clientidmode="Static" href="~/">
+                    <img src="Lifecodeacademyinnovations.gif" width="60px" alt="Header Image">
+                </a>
+                <!-- Manual toggle: Onclick event to add/remove "show" class on collapse element -->
+                <button type="button" class="navbar-toggler" onclick="toggleNavbar();" title="Toggle navigation" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div id="navbarSupportedContent" runat="server" clientidmode="Static" class="collapse navbar-collapse">
+                    <!-- Align nav links to right using ms-auto -->
+                    <ul id="ul" class="navbar-nav ms-auto ul-custom">
+                        <li class="nav-item"><a class="nav-link" runat="server" clientidmode="Static" href="~/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" clientidmode="Static" href="~/About">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" clientidmode="Static" href="~/LifeInsurance">Life Insurance</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" clientidmode="Static" href="~/News">News</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" clientidmode="Static" href="~/Contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class=" ">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <br />
+            <section style="padding: 0; position: relative; bottom: -60px; z-index: 1;" class="footer-top  no-padding">
+                <div class="footer-contact-bar bg-primary mx-4 p-2">
+                    <div class="row contact-row text-white align-items-center p-3 justify-content-between">
+                        <div class="col-md-4 d-flex align-items-center mb-3 mb-md-0">
+                            <div class="icon-box" style="padding: 5px;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text pl-3">
+                                <p class="mb-0">Rathi Saravanan, Bangalore‑560068,</p>
+                                <p class="mb-0">Karnataka, India</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center mb-3 mb-md-0">
+                            <div class="icon-box" style="padding: 5px;">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text pl-3">
+                                <p class="mb-0">9901 99 7606</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center">
+                            <div class="icon-box" style="padding: 5px;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text pl-3">
+                                <p class="mb-0">mailmerathi.saravanan@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <footer style="padding-top: 120px; position: relative">
+                <div class="container">
+                    <div class="footer-top">
+                        <div class="row">
+                            <div class="col-md-6 col-lg-6 page-more-info">
+                                <div class="footer-title">
+                                    <h4>Page links</h4>
+                                </div>
+                                <ul>
+                                    <li><a href="/Default">Home</a></li>
+                                    <li><a href="/About">About</a></li>
+                                    <li><a href="/LifeInsurance">LifeInsurance</a></li>
+                                    <li><a href="/News">News</a></li>
+                                    <li><a href="/Contact">Contact</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="col-md-6 col-lg-6 open-hours">
+                                <div class="footer-title">
+                                    <h4>Open hours</h4>
+                                    <ul class="footer-social">
+                                        <a href="https://www.facebook.com/srathi.financialadvisor" target="_blank" rel="noopener noreferrer">
+                                            <i class="fa-brands fa-facebook"></i>
+                                        </a>
+
+                                        <a href="https://www.instagram.com/rathi.saravanan.rshv_we4" target="_blank" rel="noopener noreferrer">
+                                            <i class="fa-brands fa-instagram"></i>
+                                        </a>
+
+                                        <a href="https://www.youtube.com/@GetFinancialindependence" target="_blank" rel="noopener noreferrer">
+                                            <i class="fa-brands fa-youtube"></i>
+                                        </a>
+
+                                    </ul>
+                                </div>
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><i class="far fa-clock"></i>Monday to Friday</td>
+                                            <td>7:00 Am to 10:00 Pm</td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="far fa-clock"></i>Friday</td>
+                                            <td>7:00 Am to 11:00 Pm</td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="far fa-clock"></i>Sturday</td>
+                                            <td>7:00 Am to 11:00 Pm</td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="far fa-clock"></i>Sunday</td>
+                                            <td>6:00 Am to 11:00 Pm</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <hr>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="footer-bottom">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <a href="">Privacy policy</a>
+                            </div>
+                            <div class="col-sm-8">
+                                <p>© 2025 chang Group Pvt. Ltd. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleNavbar() {
+            var navbar = document.getElementById("navbarSupportedContent");
+            if (navbar) {
+                if (navbar.classList.contains("show")) {
+                    navbar.classList.remove("show");
+                } else {
+                    navbar.classList.add("show");
+                }
+            }
+        }
+        function updateNavbarStyle() {
+            var nav = document.getElementById('mainNav');
+            var ul = document.getElementById('ul');
+            // If mobile screen, always use custom-navbar style
+            if (window.innerWidth < 576) {
+                nav.classList.remove('transparent');
+                nav.classList.add('custom-navbar');
+                ul.classList.remove('ul-custom');
+            } else {
+                // For larger screens, toggle style based on scroll position
+                if (window.scrollY > window.innerHeight / 2) {
+                    nav.classList.remove('transparent');
+                    nav.classList.add('custom-navbar');
+                    ul.classList.remove('ul-custom');
+                } else {
+                    nav.classList.remove('custom-navbar');
+                    nav.classList.add('transparent');
+                    ul.classList.add('ul-custom');
+                }
+            }
+        }
+        document.addEventListener('scroll', updateNavbarStyle);
+        window.addEventListener('load', updateNavbarStyle);
+        window.addEventListener('resize', updateNavbarStyle);
+    </script>
+
+</body>
+</html>
